@@ -1,4 +1,4 @@
-sku_id,sku_name,category,unit_value_inr,eoq,safety_stock,reorder_point,avg_inventory_qty,avg_inventory_value_inr,service_level_percent,stockout_days,overstock_days,safety_stock_violations,orders_placed,inventory_turnover_ratio,days_sales_of_inventory
+sku_id,sku_name,category,unit_value_inr,eoq,safety_stock,reorder_point,avg_inventory_qty,avg_inventory_value_inr,service_level_%,stockout_days,overstock_days,safety_stock_violations,orders_placed,inventory_turnover_ratio,dsi_days
 RM_STL_PLATE_001,Steel Plate 10mm (Batch 1),Raw Material,1326.92,356,66,321,238.4,316337.73,100.0,0,0,9,9,26.38,13.8
 RM_COP_WIRE_002,Copper Coil 2.5mm (Batch 2),Raw Material,974.33,295,30,168,185.0,180272.7,100.0,0,0,1,7,22.11,16.5
 RM_AL_SHEET_003,Aluminium Sheet 2mm (Batch 3),Raw Material,999.54,611,171,667,526.6,526335.55,100.0,0,0,2,14,31.29,11.7

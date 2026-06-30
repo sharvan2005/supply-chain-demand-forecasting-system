@@ -1,193 +1,146 @@
-"""
-Warehouse Demand Forecasting Module
-Author: Final Year BE CSE (IoT) Student
-Course: Industrial Internship Mini-Project
-Description: Reads historical 6-month demand data, aggregates monthly figures,
-             implements Moving Average (MA) and Exponential Smoothing (ES) models,
-             compares accuracy (MAE), and forecasts July 2026 demand.
-             Includes robust validation check blocks to prevent crashes on missing/corrupt data.
-"""
+# demand_forecasting.py
+# Final Year BE CSE (IoT) Project - Rohan Deshmukh
+# Compare Moving Average (3-Mo) vs Exponential Smoothing (alpha=0.3) for forecasting
 
 import os
 import pandas as pd
 import numpy as np
 
-# Files
 DEMAND_DATA_FILE = "sample_demand_data.csv"
 OUTPUT_FORECAST_FILE = "demand_forecast_summary.csv"
 
 def moving_average_forecast(series, window=3):
-    """
-    Computes moving average.
-    For a given index t, the forecast is the average of elements [t-window, ..., t-1]
-    """
-    if len(series) < window:
-        return [np.nan] * len(series)
+    # Simple moving average forecast. Returns list of same length.
     forecasts = [np.nan] * len(series)
     for i in range(window, len(series)):
+        # Forecast for period i is the average of previous 'window' periods
         forecasts[i] = np.mean(series[i-window:i])
     return forecasts
 
 def exponential_smoothing_forecast(series, alpha=0.3):
-    """
-    Computes single exponential smoothing.
-    F_t = alpha * A_{t-1} + (1 - alpha) * F_{t-1}
-    F_1 = A_0 (Initial forecast equals first actual)
-    """
+    # Simple exponential smoothing forecast.
     forecasts = [np.nan] * len(series)
     if len(series) > 0:
-        forecasts[0] = series[0]  # First forecast is first actual
+        forecasts[0] = series[0] # Seed first forecast with first actual value
     for i in range(1, len(series)):
         forecasts[i] = alpha * series[i-1] + (1 - alpha) * forecasts[i-1]
     return forecasts
 
 def calculate_mae(actuals, forecasts):
-    """
-    Mean Absolute Error calculation, ignoring NaNs.
-    """
-    actuals = np.array(actuals)
-    forecasts = np.array(forecasts)
+    # Compute Mean Absolute Error, ignoring any NaN values
+    act_arr = np.array(actuals)
+    fore_arr = np.array(forecasts)
     
-    # Filter out indexes where forecast or actual is NaN/Null
-    mask = ~np.isnan(actuals) & ~np.isnan(forecasts)
-    if not np.any(mask):
+    # Filter out NaNs where we don't have predictions or actuals
+    valid = ~np.isnan(act_arr) & ~np.isnan(fore_arr)
+    if not np.any(valid):
         return np.nan
         
-    return np.mean(np.abs(actuals[mask] - forecasts[mask]))
+    return np.mean(np.abs(act_arr[valid] - fore_arr[valid]))
 
 def run_demand_forecasting():
     if not os.path.exists(DEMAND_DATA_FILE):
-        print(f"Error: {DEMAND_DATA_FILE} not found. Please run generate_data.py first.")
+        print(f"Error: {DEMAND_DATA_FILE} not found. Run generate_data.py first.")
         return
         
-    print(f"Loading monthly demand data from '{DEMAND_DATA_FILE}'...")
-    try:
-        df = pd.read_csv(DEMAND_DATA_FILE)
-    except Exception as e:
-        print(f"Error reading file {DEMAND_DATA_FILE}: {e}")
-        return
-
-    # Check for empty dataframe
-    if df.empty:
-        print("Error: Demand data file is empty.")
-        return
-
-    # Validate required columns
-    required_cols = ['sku_id', 'date', 'demand_qty', 'sku_category']
-    for col in required_cols:
-        if col not in df.columns:
-            print(f"Error: Missing required column '{col}' in demand dataset.")
-            return
-
-    # Sort data to ensure chronological ordering
+    print(f"Loading monthly demand data from {DEMAND_DATA_FILE}...")
+    df = pd.read_csv(DEMAND_DATA_FILE)
+    
+    # Ensure chronological order
     df = df.sort_values(by=['sku_id', 'date'])
-    
-    # Retrieve unique SKUs
     skus = df['sku_id'].unique()
-    print(f"Found {len(skus)} unique SKUs in the dataset. Calculating forecasts...")
+    print(f"Loaded {len(skus)} unique SKUs. Run forecasting models...")
     
-    forecast_results = []
+    results = []
     
     for sku in skus:
         try:
-            sku_data = df[df['sku_id'] == sku].copy()
-            
-            # Get actual demand list (should be 6 months: Jan, Feb, Mar, Apr, May, Jun)
-            actuals = sku_data['demand_qty'].tolist()
+            sku_df = df[df['sku_id'] == sku]
+            actuals = sku_df['demand_qty'].tolist()
             
             if len(actuals) < 6:
-                # Print warning but don't crash, skip this SKU
-                print(f"Warning: SKU {sku} has only {len(actuals)} historical records. Skipping forecasting.")
+                # We need at least 6 months of historical data
+                print(f"Warning: SKU {sku} has insufficient data. Skipping.")
                 continue
                 
-            # Compute Moving Average (Window = 3)
-            ma_forecast = moving_average_forecast(actuals, window=3)
+            # Run models
+            ma_preds = moving_average_forecast(actuals, window=3)
+            es_preds = exponential_smoothing_forecast(actuals, alpha=0.3)
             
-            # Compute Exponential Smoothing (Alpha = 0.3)
-            es_forecast = exponential_smoothing_forecast(actuals, alpha=0.3)
+            # Compute MAE
+            # MA(3) has NaNs in first 3 slots, so compare from index 3 onwards
+            ma_mae = calculate_mae(actuals[3:], ma_preds[3:])
+            # ES has NaN in index 0, so compare from index 1 onwards
+            es_mae = calculate_mae(actuals[1:], es_preds[1:])
             
-            # Calculate MAE for model performance evaluation
-            # MA is only valid from index 3 onwards (months 4, 5, 6)
-            ma_mae = calculate_mae(actuals[3:], ma_forecast[3:])
-            # ES is valid from index 1 onwards (months 2, 3, 4, 5, 6)
-            es_mae = calculate_mae(actuals[1:], es_forecast[1:])
-            
-            # Generate July 2026 Forecast (Month 7)
+            # Predict for July 2026 (month 7)
             july_ma = np.mean(actuals[-3:])
-            july_es = 0.3 * actuals[-1] + 0.7 * es_forecast[-1]
+            july_es = 0.3 * actuals[-1] + 0.7 * es_preds[-1]
             
-            # Determine best method based on lowest MAE
+            # Pick best forecast method based on MAE
             if pd.isna(ma_mae) and pd.isna(es_mae):
-                best_method = "None"
-                recommended_july_forecast = actuals[-1]  # Default to last value (naive)
+                best = "Naive (Last Value)"
+                july_final = actuals[-1]
             elif pd.isna(ma_mae):
-                best_method = "Exponential Smoothing"
-                recommended_july_forecast = july_es
+                best = "Exponential Smoothing"
+                july_final = july_es
             elif pd.isna(es_mae):
-                best_method = "Moving Average"
-                recommended_july_forecast = july_ma
+                best = "Moving Average"
+                july_final = july_ma
             else:
                 if ma_mae < es_mae:
-                    best_method = "Moving Average (3-Mo)"
-                    recommended_july_forecast = july_ma
+                    best = "Moving Average"
+                    july_final = july_ma
                 else:
-                    best_method = "Exponential Smoothing (a=0.3)"
-                    recommended_july_forecast = july_es
+                    best = "Exponential Smoothing"
+                    july_final = july_es
                     
-            forecast_results.append({
+            results.append({
                 'sku_id': sku,
-                'sku_category': sku_data['sku_category'].iloc[0],
-                'jan_demand': actuals[0],
-                'feb_demand': actuals[1],
-                'mar_demand': actuals[2],
-                'apr_demand': actuals[3],
-                'may_demand': actuals[4],
-                'jun_demand': actuals[5],
+                'sku_category': sku_df['sku_category'].iloc[0],
+                'jan_actual': actuals[0],
+                'feb_actual': actuals[1],
+                'mar_actual': actuals[2],
+                'apr_actual': actuals[3],
+                'may_actual': actuals[4],
+                'jun_actual': actuals[5],
                 'ma_mae': round(ma_mae, 2) if not pd.isna(ma_mae) else np.nan,
                 'es_mae': round(es_mae, 2) if not pd.isna(es_mae) else np.nan,
                 'july_forecast_ma': round(july_ma, 1),
                 'july_forecast_es': round(july_es, 1),
-                'recommended_forecast_method': best_method,
-                'july_final_forecast': round(recommended_july_forecast, 1)
+                'best_method': best,
+                'july_recommended_forecast': round(july_final, 1)
             })
+            
         except Exception as e:
-            print(f"Error processing SKU {sku}: {e}")
+            print(f"Error processing forecasting for SKU {sku}: {e}")
             continue
 
-    if not forecast_results:
-        print("No forecasting results generated.")
+    if not results:
+        print("No results generated.")
         return
-
-    forecast_df = pd.DataFrame(forecast_results)
-    try:
-        forecast_df.to_csv(OUTPUT_FORECAST_FILE, index=False)
-        print(f"Demand forecasting complete! Summary saved to '{OUTPUT_FORECAST_FILE}'.")
-    except Exception as e:
-        print(f"Error saving output to {OUTPUT_FORECAST_FILE}: {e}")
-        return
+        
+    forecast_df = pd.DataFrame(results)
+    forecast_df.to_csv(OUTPUT_FORECAST_FILE, index=False)
+    print(f"Forecasts completed and saved to {OUTPUT_FORECAST_FILE}")
     
-    # Calculate Overall Accuracy KPIs
-    avg_ma_mae = forecast_df['ma_mae'].mean()
-    avg_es_mae = forecast_df['es_mae'].mean()
+    # Calculate average errors for console output
+    mean_ma_mae = forecast_df['ma_mae'].mean()
+    mean_es_mae = forecast_df['es_mae'].mean()
+    method_wins = forecast_df['best_method'].value_counts()
     
-    # Check which method is chosen most often
-    method_counts = forecast_df['recommended_forecast_method'].value_counts()
-    
-    print("\n==================================================")
-    print("        DEMAND FORECASTING MODEL PERFORMANCE")
-    print("==================================================")
-    print(f"Average MAE - Moving Average (3-Mo): {avg_ma_mae:.2f} units" if not pd.isna(avg_ma_mae) else "Average MAE - Moving Average: N/A")
-    print(f"Average MAE - Exponential Smoothing: {avg_es_mae:.2f} units" if not pd.isna(avg_es_mae) else "Average MAE - Exponential Smoothing: N/A")
-    print("\nBest Model Selection Breakdown:")
-    for method, count in method_counts.items():
-        pct = (count / len(forecast_df)) * 100
-        print(f" - {method}: {count} SKUs ({pct:.1f}%)")
-    
-    # Display top 5 sample forecasts
+    print("\n" + "="*50)
+    print("        DEMAND FORECASTING PERFORMANCE")
+    print("="*50)
+    print(f"Average MAE - Moving Average (3-Mo): {mean_ma_mae:.2f}")
+    print(f"Average MAE - Exponential Smoothing: {mean_es_mae:.2f}")
+    print("\nModel Selection Breakdown:")
+    for method, count in method_wins.items():
+        print(f" - {method}: {count} SKUs ({count/len(forecast_df)*100:.1f}%)")
+        
     print("\nSample Forecasts (First 5 SKUs):")
-    cols_to_print = ['sku_id', 'sku_category', 'jun_demand', 'july_final_forecast', 'recommended_forecast_method']
-    print(forecast_df[cols_to_print].head(5).to_string(index=False))
-    print("==================================================")
+    print(forecast_df[['sku_id', 'jun_actual', 'july_recommended_forecast', 'best_method']].head(5).to_string(index=False))
+    print("="*50)
 
 if __name__ == "__main__":
     run_demand_forecasting()

@@ -1,4 +1,4 @@
-sku_id,sku_name,sku_category,item_value_inr,annual_demand,annual_consumption_value_inr,cumulative_value_percent,abc_category
+sku_id,sku_name,sku_category,item_value_inr,annual_demand,annual_consumption_value,cumulative_percentage,abc_category
 FG_GEN_2KVA_029,Portable Generator 2kVA (Batch 29),Finished Goods,54880.4,5146.5,282441978.6,0.07980276742023047,A
 FG_GEN_2KVA_017,Portable Generator 2kVA (Batch 17),Finished Goods,51621.86,4234.0,218566955.24,0.14155792145654922,A
 FG_GEN_2KVA_005,Portable Generator 2kVA (Batch 5),Finished Goods,49057.41,2372.5,116388705.22500001,0.17444305000384103,A
