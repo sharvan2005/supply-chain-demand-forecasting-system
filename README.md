@@ -47,44 +47,44 @@ The objective of this project is to build a Python-based decision-support system
 ## 4. METHODOLOGY & MATHEMATICAL MODELS
 
 ### 4.1 Economic Order Quantity (EOQ)
-Calculates the optimal order size that minimizes total inventory holding and ordering costs:
-$$EOQ = \sqrt{\frac{2 \cdot D \cdot S}{H}}$$
-*   $D$ = Annual demand (units/year)
-*   $S$ = Ordering cost per purchase order (INR)
-*   $H$ = Holding cost per unit per year (calculated as unit price $\times$ holding cost %)
+Calculates the optimal order size that minimizes total holding and ordering costs:
+`EOQ = sqrt((2 * D * S) / H)`
+*   `D` = Annual demand (units/year)
+*   `S` = Ordering cost per purchase order (INR)
+*   `H` = Holding cost per unit per year (calculated as: Unit Price * Holding Cost %)
 
 ### 4.2 Safety Stock (SS)
 Determines protective inventory buffers under variable daily demand and supplier lead times:
-$$SS = Z \cdot \sqrt{(L \cdot \sigma_d^2) + (d^2 \cdot \sigma_L^2)}$$
-*   $Z$ = Standard service level factor ($1.65$ for 95% service level)
-*   $L$ = Average supplier lead time (days)
-*   $\sigma_d$ = Standard deviation of daily demand
-*   $d$ = Average daily demand
-*   $\sigma_L$ = Standard deviation of supplier lead time
+`SS = Z * sqrt((L * (std_demand^2)) + ((d^2) * (std_lead_time^2)))`
+*   `Z` = Standard service level factor (1.65 for 95% service level)
+*   `L` = Average supplier lead time (days)
+*   `std_demand` = Standard deviation of daily demand
+*   `d` = Average daily demand
+*   `std_lead_time` = Standard deviation of supplier lead time
 
 ### 4.3 Reorder Point (ROP)
 Sets the stock level at which a new order must be placed to prevent stockouts:
-$$ROP = (d \cdot L) + SS$$
+`ROP = (d * L) + SS`
 
 ### 4.4 Demand Forecasting Models
 *   **Moving Average (3-Month)**:
-    $$F_t = \frac{1}{3} \sum_{i=1}^{3} A_{t-i}$$
+    `F_t = (A_(t-1) + A_(t-2) + A_(t-3)) / 3`
 *   **Single Exponential Smoothing**:
-    $$F_t = \alpha \cdot A_{t-1} + (1 - \alpha) \cdot F_{t-1}$$
-    *(where smoothing factor $\alpha = 0.3$, initialized with $F_1 = A_1$)*
+    `F_t = alpha * A_(t-1) + (1 - alpha) * F_(t-1)`
+    *(where smoothing factor alpha = 0.3, initialized with F_1 = A_1)*
 *   **Mean Absolute Error (MAE)**:
-    $$MAE = \frac{1}{n} \sum_{i=1}^{n} |A_i - F_i|$$
+    `MAE = sum(|A_i - F_i|) / n`
 
 ### 4.5 Supplier Reliability Index (SRI)
 A composite KPI weighting three operational metrics:
-$$SRI = (On\_Time\_Rate \cdot 0.40) + (Order\_Fill\_Rate \cdot 0.30) + (Quality\_Pass\_Rate \cdot 0.30)$$
+`SRI = (On_Time_Rate * 0.40) + (Order_Fill_Rate * 0.30) + (Quality_Pass_Rate * 0.30)`
 
 ---
 
 ## 5. KEY PERFORMANCE INDICATORS (KPIs) TRACKED
 
 *   **Weighted Fill Rate (Service Level)**: Total actual sales divided by total demand requested, weighted by unit price.
-*   **Overall Stockout Rate**: Total stockout days divided by total SKU-days (120 SKUs $\times$ 180 days).
+*   **Overall Stockout Rate**: Total stockout days divided by total SKU-days (120 SKUs * 180 days).
 *   **Inventory Turnover Ratio (ITR)**: Annualized Cost of Goods Sold (COGS) divided by average inventory value.
 *   **Days Sales of Inventory (DSI)**: Average number of days inventory sits in storage (365 / ITR).
 *   **Total Logistics Cost**: The sum of Carrying Costs, Ordering Costs, and Stockout Penalty Costs in INR.
