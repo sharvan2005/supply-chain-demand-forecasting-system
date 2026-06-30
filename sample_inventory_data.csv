@@ -1,0 +1,121 @@
+sku_id,sku_name,sku_category,item_value_inr,holding_cost_annual,ordering_cost_inr,lead_time_days,lead_time_std_dev,avg_daily_demand,std_dev_daily_demand
+RM_STL_PLATE_001,Steel Plate 10mm (Batch 1),Raw Material,1326.92,265.38,2715.01,15,2.24,17.0,2.9
+RM_COP_WIRE_002,Copper Coil 2.5mm (Batch 2),Raw Material,974.33,194.87,2018.15,12,1.45,11.5,2.23
+RM_AL_SHEET_003,Aluminium Sheet 2mm (Batch 3),Raw Material,999.54,199.91,2263.27,11,2.17,45.1,10.55
+RM_FAST_M12_004,Hex Bolt M12 x 50 (Batch 4),Raw Material,15.45,3.09,477.82,3,1.1,18.0,4.22
+RM_PLAS_PEL_005,PP Plastic Pellets (kg) (Batch 5),Raw Material,115.34,23.07,1131.68,7,1.01,29.0,6.43
+RM_RUB_SEAL_006,NBR O-Ring Seal 50mm (Batch 6),Raw Material,34.57,6.91,571.74,4,1.09,36.8,12.68
+RM_PNT_DRUM_007,Industrial Grey Paint (20L) (Batch 7),Raw Material,4506.36,901.27,1515.61,11,1.57,53.1,14.1
+RM_BRS_ROD_008,Brass Hex Rod 1inch (Batch 8),Raw Material,2037.29,407.46,2727.49,13,2.22,59.3,19.04
+RM_CAST_HSG_009,Unmachined Gear Casing (Batch 9),Raw Material,4188.08,837.62,3904.1,21,3.16,28.2,6.32
+RM_ELEC_CHIP_010,Microcontroller Unit IC (Batch 10),Raw Material,233.45,46.69,953.4,33,5.3,40.5,7.46
+RM_STL_PLATE_011,Steel Plate 10mm (Batch 11),Raw Material,1369.98,274.0,2798.04,16,2.27,56.3,16.19
+RM_COP_WIRE_012,Copper Coil 2.5mm (Batch 12),Raw Material,797.17,159.43,1929.71,8,1.34,11.6,2.47
+RM_AL_SHEET_013,Aluminium Sheet 2mm (Batch 13),Raw Material,909.24,181.85,2355.49,14,2.3,25.7,7.22
+RM_FAST_M12_014,Hex Bolt M12 x 50 (Batch 14),Raw Material,15.12,3.02,541.45,6,0.86,17.0,5.08
+RM_PLAS_PEL_015,PP Plastic Pellets (kg) (Batch 15),Raw Material,127.87,25.57,1259.28,8,1.39,30.0,5.82
+RM_RUB_SEAL_016,NBR O-Ring Seal 50mm (Batch 16),Raw Material,43.72,8.74,601.14,4,1.1,53.1,9.59
+RM_PNT_DRUM_017,Industrial Grey Paint (20L) (Batch 17),Raw Material,4112.97,822.59,1554.14,10,1.24,29.1,10.16
+RM_BRS_ROD_018,Brass Hex Rod 1inch (Batch 18),Raw Material,1910.96,382.19,3282.65,12,2.14,15.7,5.13
+RM_CAST_HSG_019,Unmachined Gear Casing (Batch 19),Raw Material,4026.23,805.25,4214.88,20,2.53,31.7,7.63
+RM_ELEC_CHIP_020,Microcontroller Unit IC (Batch 20),Raw Material,307.88,61.58,1075.17,30,5.94,48.1,12.1
+RM_STL_PLATE_021,Steel Plate 10mm (Batch 21),Raw Material,1071.08,214.22,3075.18,18,2.51,19.9,4.47
+RM_COP_WIRE_022,Copper Coil 2.5mm (Batch 22),Raw Material,777.43,155.49,2181.4,12,1.75,39.9,9.88
+RM_AL_SHEET_023,Aluminium Sheet 2mm (Batch 23),Raw Material,850.01,170.0,2431.49,12,1.79,22.0,5.8
+RM_FAST_M12_024,Hex Bolt M12 x 50 (Batch 24),Raw Material,13.22,2.64,523.19,3,1.19,36.6,6.41
+RM_PLAS_PEL_025,PP Plastic Pellets (kg) (Batch 25),Raw Material,133.67,26.73,1307.24,6,1.09,53.6,12.58
+RM_RUB_SEAL_026,NBR O-Ring Seal 50mm (Batch 26),Raw Material,32.72,6.54,604.72,9,1.08,45.6,10.48
+RM_PNT_DRUM_027,Industrial Grey Paint (20L) (Batch 27),Raw Material,5034.04,1006.81,1462.03,10,1.47,22.4,3.65
+RM_BRS_ROD_028,Brass Hex Rod 1inch (Batch 28),Raw Material,1545.14,309.03,3032.35,16,1.78,13.5,3.73
+RM_CAST_HSG_029,Unmachined Gear Casing (Batch 29),Raw Material,3295.52,659.1,4324.34,20,2.49,21.9,6.22
+RM_ELEC_CHIP_030,Microcontroller Unit IC (Batch 30),Raw Material,233.92,46.78,926.46,32,5.15,22.1,5.41
+RM_STL_PLATE_031,Steel Plate 10mm (Batch 31),Raw Material,1215.39,243.08,2756.6,18,2.43,31.2,7.59
+RM_COP_WIRE_032,Copper Coil 2.5mm (Batch 32),Raw Material,970.39,194.08,2069.35,13,1.26,30.1,6.56
+RM_AL_SHEET_033,Aluminium Sheet 2mm (Batch 33),Raw Material,1134.94,226.99,2374.33,11,2.03,17.0,3.17
+RM_FAST_M12_034,Hex Bolt M12 x 50 (Batch 34),Raw Material,15.53,3.11,537.45,3,0.98,53.1,13.81
+RM_PLAS_PEL_035,PP Plastic Pellets (kg) (Batch 35),Raw Material,104.43,20.89,1319.83,5,1.43,56.3,18.0
+RM_RUB_SEAL_036,NBR O-Ring Seal 50mm (Batch 36),Raw Material,32.08,6.42,598.28,5,1.15,55.1,10.08
+RM_PNT_DRUM_037,Industrial Grey Paint (20L) (Batch 37),Raw Material,3828.88,765.78,1467.13,9,1.37,44.8,13.27
+RM_BRS_ROD_038,Brass Hex Rod 1inch (Batch 38),Raw Material,2094.02,418.8,3097.12,15,1.72,24.8,8.52
+RM_CAST_HSG_039,Unmachined Gear Casing (Batch 39),Raw Material,3785.85,757.17,4033.76,23,2.78,12.5,3.07
+RM_ELEC_CHIP_040,Microcontroller Unit IC (Batch 40),Raw Material,304.44,60.89,1006.23,28,5.92,14.0,2.62
+RM_STL_PLATE_041,Steel Plate 10mm (Batch 41),Raw Material,1305.62,261.12,3105.13,14,2.4,57.1,15.07
+RM_COP_WIRE_042,Copper Coil 2.5mm (Batch 42),Raw Material,919.33,183.87,1815.9,8,1.45,39.2,9.98
+RM_AL_SHEET_043,Aluminium Sheet 2mm (Batch 43),Raw Material,1162.69,232.54,2352.13,15,1.85,23.3,4.1
+RM_FAST_M12_044,Hex Bolt M12 x 50 (Batch 44),Raw Material,16.62,3.32,495.72,3,0.8,41.1,10.79
+RM_PLAS_PEL_045,PP Plastic Pellets (kg) (Batch 45),Raw Material,106.8,21.36,1209.03,9,1.09,56.7,18.49
+RM_RUB_SEAL_046,NBR O-Ring Seal 50mm (Batch 46),Raw Material,42.06,8.41,584.34,5,0.98,37.2,7.83
+RM_PNT_DRUM_047,Industrial Grey Paint (20L) (Batch 47),Raw Material,5595.94,1119.19,1592.13,10,1.2,50.9,10.68
+RM_BRS_ROD_048,Brass Hex Rod 1inch (Batch 48),Raw Material,2007.64,401.53,3263.36,13,1.81,54.5,16.27
+RM_CAST_HSG_049,Unmachined Gear Casing (Batch 49),Raw Material,3192.63,638.53,3825.41,19,3.26,20.2,5.59
+RM_ELEC_CHIP_050,Microcontroller Unit IC (Batch 50),Raw Material,238.9,47.78,997.71,28,4.18,31.2,6.41
+WP_SHF_MACH_001,Machined Rotary Shaft (Batch 1),Work-in-Progress,1873.12,337.16,1581.34,5,0.86,16.0,3.29
+WP_GEAR_SUB_002,Helical Gear Assembly (Batch 2),Work-in-Progress,4834.63,870.23,1660.27,5,1.22,25.9,4.85
+WP_STAT_WDG_003,Wound Motor Stator (Batch 3),Work-in-Progress,2909.56,523.72,1110.59,4,0.76,28.3,6.96
+WP_PCB_ASSY_004,Populated Control Board (Batch 4),Work-in-Progress,1558.72,280.57,971.56,6,1.6,13.8,2.54
+WP_PUMP_ROT_005,Pump Rotor Sub-assembly (Batch 5),Work-in-Progress,6599.37,1187.89,2189.53,5,1.17,10.9,1.36
+WP_VALV_BDY_006,Machined Valve Body (Batch 6),Work-in-Progress,3275.87,589.66,1403.12,6,0.73,23.4,3.51
+WP_HYD_CYL_007,Honed Hydraulic Cylinder (Batch 7),Work-in-Progress,9167.45,1650.14,2651.12,7,1.36,24.7,2.87
+WP_BRKT_WLD_008,Welded Mounting Bracket (Batch 8),Work-in-Progress,779.26,140.27,857.37,3,0.44,28.0,4.27
+WP_SHF_MACH_009,Machined Rotary Shaft (Batch 9),Work-in-Progress,2592.07,466.57,1611.4,4,0.81,9.8,1.46
+WP_GEAR_SUB_010,Helical Gear Assembly (Batch 10),Work-in-Progress,5380.84,968.55,1968.08,6,1.13,17.7,3.57
+WP_STAT_WDG_011,Wound Motor Stator (Batch 11),Work-in-Progress,3799.89,683.98,1159.48,2,0.68,29.3,3.71
+WP_PCB_ASSY_012,Populated Control Board (Batch 12),Work-in-Progress,2223.02,400.14,953.09,5,1.56,13.6,2.96
+WP_PUMP_ROT_013,Pump Rotor Sub-assembly (Batch 13),Work-in-Progress,5635.07,1014.31,2193.69,4,0.95,19.4,2.68
+WP_VALV_BDY_014,Machined Valve Body (Batch 14),Work-in-Progress,3173.84,571.29,1350.51,4,0.85,6.7,1.34
+WP_HYD_CYL_015,Honed Hydraulic Cylinder (Batch 15),Work-in-Progress,7365.6,1325.81,2406.96,6,1.63,12.5,1.83
+WP_BRKT_WLD_016,Welded Mounting Bracket (Batch 16),Work-in-Progress,658.68,118.56,784.38,4,0.51,9.8,1.96
+WP_SHF_MACH_017,Machined Rotary Shaft (Batch 17),Work-in-Progress,2203.65,396.66,1574.44,4,1.05,12.5,2.28
+WP_GEAR_SUB_018,Helical Gear Assembly (Batch 18),Work-in-Progress,3825.73,688.63,1723.29,7,1.34,20.2,3.0
+WP_STAT_WDG_019,Wound Motor Stator (Batch 19),Work-in-Progress,3285.49,591.39,1242.15,5,0.89,29.0,6.1
+WP_PCB_ASSY_020,Populated Control Board (Batch 20),Work-in-Progress,2004.37,360.79,956.76,7,1.26,28.8,3.89
+WP_PUMP_ROT_021,Pump Rotor Sub-assembly (Batch 21),Work-in-Progress,5357.92,964.43,2122.63,5,0.81,11.1,1.9
+WP_VALV_BDY_022,Machined Valve Body (Batch 22),Work-in-Progress,3331.71,599.71,1371.85,6,1.04,19.4,4.03
+WP_HYD_CYL_023,Honed Hydraulic Cylinder (Batch 23),Work-in-Progress,7526.94,1354.85,2449.83,7,1.59,5.1,1.08
+WP_BRKT_WLD_024,Welded Mounting Bracket (Batch 24),Work-in-Progress,752.71,135.49,737.05,5,0.44,25.1,5.13
+WP_SHF_MACH_025,Machined Rotary Shaft (Batch 25),Work-in-Progress,2278.8,410.18,1517.22,3,0.98,25.0,5.0
+WP_GEAR_SUB_026,Helical Gear Assembly (Batch 26),Work-in-Progress,5603.21,1008.58,1834.36,7,1.25,23.0,4.04
+WP_STAT_WDG_027,Wound Motor Stator (Batch 27),Work-in-Progress,3783.13,680.96,1211.49,3,0.88,16.9,2.35
+WP_PCB_ASSY_028,Populated Control Board (Batch 28),Work-in-Progress,1708.01,307.44,1027.53,8,1.58,11.9,1.33
+WP_PUMP_ROT_029,Pump Rotor Sub-assembly (Batch 29),Work-in-Progress,5303.6,954.65,1908.69,6,1.16,7.0,0.86
+WP_VALV_BDY_030,Machined Valve Body (Batch 30),Work-in-Progress,2809.0,505.62,1395.84,4,0.74,15.2,2.76
+WP_HYD_CYL_031,Honed Hydraulic Cylinder (Batch 31),Work-in-Progress,7622.32,1372.02,2353.42,9,1.43,24.2,5.85
+WP_BRKT_WLD_032,Welded Mounting Bracket (Batch 32),Work-in-Progress,557.58,100.36,860.91,5,0.5,28.6,4.14
+WP_SHF_MACH_033,Machined Rotary Shaft (Batch 33),Work-in-Progress,2213.19,398.37,1617.49,6,1.02,23.4,5.15
+WP_GEAR_SUB_034,Helical Gear Assembly (Batch 34),Work-in-Progress,5441.06,979.39,1795.76,6,1.17,5.7,0.86
+WP_STAT_WDG_035,Wound Motor Stator (Batch 35),Work-in-Progress,3589.3,646.07,1177.04,3,0.91,28.0,6.92
+WP_PCB_ASSY_036,Populated Control Board (Batch 36),Work-in-Progress,1914.57,344.62,1081.39,5,1.25,15.7,3.61
+WP_PUMP_ROT_037,Pump Rotor Sub-assembly (Batch 37),Work-in-Progress,5074.8,913.46,1904.06,6,0.88,13.2,2.83
+WP_VALV_BDY_038,Machined Valve Body (Batch 38),Work-in-Progress,2804.62,504.83,1575.6,6,0.81,7.0,0.72
+WP_HYD_CYL_039,Honed Hydraulic Cylinder (Batch 39),Work-in-Progress,7993.26,1438.79,2749.95,8,1.33,6.7,1.63
+WP_BRKT_WLD_040,Welded Mounting Bracket (Batch 40),Work-in-Progress,562.97,101.33,724.96,3,0.44,5.5,0.68
+FG_MTR_05HP_001,0.5 HP AC Induction Motor (Batch 1),Finished Goods,7654.15,1683.91,3101.68,7,1.18,8.0,2.01
+FG_GBX_H20_002,Helical Gearbox H20 (Batch 2),Finished Goods,24938.95,5486.57,5105.89,6,2.0,4.1,1.08
+FG_PMP_V30_003,Vane Pump V30 (Batch 3),Finished Goods,19466.53,4282.64,4343.11,8,1.29,14.5,4.05
+FG_VLV_C100_004,Control Valve C100 (Batch 4),Finished Goods,13632.07,2999.06,3203.2,6,1.26,12.0,4.44
+FG_GEN_2KVA_005,Portable Generator 2kVA (Batch 5),Finished Goods,49057.41,10792.63,5545.27,14,2.78,6.5,1.86
+FG_BLW_IND_006,Industrial Exhaust Blower (Batch 6),Finished Goods,14973.43,3294.15,4004.77,10,1.61,7.5,2.24
+FG_MTR_05HP_007,0.5 HP AC Induction Motor (Batch 7),Finished Goods,8698.98,1913.78,2917.31,6,1.08,7.7,2.67
+FG_GBX_H20_008,Helical Gearbox H20 (Batch 8),Finished Goods,30904.74,6799.04,4770.08,10,2.0,8.0,2.92
+FG_PMP_V30_009,Vane Pump V30 (Batch 9),Finished Goods,19565.82,4304.48,3857.84,5,1.36,3.1,1.17
+FG_VLV_C100_010,Control Valve C100 (Batch 10),Finished Goods,11370.54,2501.52,3475.3,9,1.6,6.4,1.91
+FG_GEN_2KVA_011,Portable Generator 2kVA (Batch 11),Finished Goods,44100.26,9702.06,5985.06,12,2.8,6.4,2.41
+FG_BLW_IND_012,Industrial Exhaust Blower (Batch 12),Finished Goods,16957.1,3730.56,3821.01,8,2.01,4.5,1.12
+FG_MTR_05HP_013,0.5 HP AC Induction Motor (Batch 13),Finished Goods,8606.86,1893.51,3033.11,4,1.08,10.4,3.1
+FG_GBX_H20_014,Helical Gearbox H20 (Batch 14),Finished Goods,29179.33,6419.45,4593.05,7,1.73,5.2,1.73
+FG_PMP_V30_015,Vane Pump V30 (Batch 15),Finished Goods,17956.95,3950.53,4042.78,6,1.16,11.7,3.11
+FG_VLV_C100_016,Control Valve C100 (Batch 16),Finished Goods,13573.7,2986.21,3339.64,7,1.34,11.4,3.0
+FG_GEN_2KVA_017,Portable Generator 2kVA (Batch 17),Finished Goods,51621.86,11356.81,6541.05,11,2.19,11.6,2.96
+FG_BLW_IND_018,Industrial Exhaust Blower (Batch 18),Finished Goods,16287.52,3583.25,4208.17,12,1.83,3.3,0.79
+FG_MTR_05HP_019,0.5 HP AC Induction Motor (Batch 19),Finished Goods,7998.44,1759.66,2807.66,3,1.08,3.6,0.75
+FG_GBX_H20_020,Helical Gearbox H20 (Batch 20),Finished Goods,21795.26,4794.96,4792.14,7,1.9,11.8,2.6
+FG_PMP_V30_021,Vane Pump V30 (Batch 21),Finished Goods,15388.31,3385.43,3827.47,7,1.17,4.4,0.93
+FG_VLV_C100_022,Control Valve C100 (Batch 22),Finished Goods,14717.11,3237.76,3484.41,5,1.44,3.0,0.98
+FG_GEN_2KVA_023,Portable Generator 2kVA (Batch 23),Finished Goods,39214.96,8627.29,5579.04,14,2.95,3.1,0.77
+FG_BLW_IND_024,Industrial Exhaust Blower (Batch 24),Finished Goods,16098.44,3541.66,3932.94,12,2.23,4.9,1.49
+FG_MTR_05HP_025,0.5 HP AC Induction Motor (Batch 25),Finished Goods,8756.75,1926.48,2965.63,7,1.2,6.0,1.95
+FG_GBX_H20_026,Helical Gearbox H20 (Batch 26),Finished Goods,27346.31,6016.19,5240.09,7,1.89,5.4,1.17
+FG_PMP_V30_027,Vane Pump V30 (Batch 27),Finished Goods,17027.03,3745.95,4041.59,5,0.96,7.9,2.52
+FG_VLV_C100_028,Control Valve C100 (Batch 28),Finished Goods,11598.04,2551.57,3312.03,7,1.62,7.9,2.67
+FG_GEN_2KVA_029,Portable Generator 2kVA (Batch 29),Finished Goods,54880.4,12073.69,6345.39,14,2.66,14.1,4.02
+FG_BLW_IND_030,Industrial Exhaust Blower (Batch 30),Finished Goods,16017.37,3523.82,4118.11,10,2.26,2.9,0.68
