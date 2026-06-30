@@ -4,20 +4,36 @@
 
 ---
 
+### Student Profile:
+*   **Student Name**: Rohan Deshmukh
+*   **Roll Number**: BE-CSE-IoT-2026-402
+*   **Institution**: Maharashtra Institute of Technology (MIT), Pune
+*   **Industry Partner**: Pune Engineering Parts Pvt. Ltd. (Warehouse Operations Division)
+*   **Industry Mentor**: Mr. R. Shinde (Assistant General Manager - Logistics)
+*   **Academic Coordinator**: Dr. S. Patil (Dept. of Computer Science & Engineering)
+
+---
+
+## Acknowledgement
+I express my sincere gratitude to Mr. R. Shinde, AGM Logistics at Pune Engineering Parts Pvt. Ltd., for providing me with the opportunity to do my 4-week internship at their Chakan-MIDC warehouse facility. The operational insights he shared about raw materials procurement, electronic chips handling, and the daily struggles with manual stocktaking form the core logic of this simulation project. I also thank my project guide, Dr. S. Patil, for steering my focus towards bridging IoT telemetry streams with traditional inventory models (EOQ and Safety Stock).
+
+---
+
 ## 1. Project Overview & Industrial Context
-In manufacturing and supply chain environments, managing warehouse inventory efficiently is a critical challenge. Overstocking locks up capital in idle inventory (carrying costs), while understocking leads to stockouts, halting production lines and delaying customer deliveries.
+### 1.1 Problem Statement
+During my internship, I observed that the warehouse relied heavily on manual ledger entries and standard MS Excel spreadsheets to track over 120 stock keeping units (SKUs). This led to:
+1.  Frequent stockouts on critical fasteners and castings, stalling the sub-assembly lines.
+2.  Overstocking of high-value finished goods (e.g. 2kVA generators), locking up substantial working capital.
+3.  Lack of real-time temperature and humidity tracking for paint drums and electronic chips, risking moisture damage.
 
-This project simulates a medium-scale engineering manufacturing warehouse (based in Pune, India) managing **120 SKUs** across three inventory stages:
-1. **Raw Materials (RM)**: Steel plates, copper wire, fasteners, plastic pellets, chemical paint drums, and electronic microcontrollers.
-2. **Work-in-Progress (WIP)**: Machined shafts, sub-assemblies, and populated circuit boards.
-3. **Finished Goods (FG)**: Electric motors, helical gearboxes, vane pumps, and portable generators.
-
-This system provides a data-driven approach to warehouse optimization using:
-*   **Inventory Simulation**: Simulating daily material inflow/outflow, incorporating safety stocks, and automating order placement.
-*   **Demand Forecasting**: Implementing Moving Averages and Exponential Smoothing to project demand and evaluate error margins.
-*   **ABC Value Analysis**: Classifying inventory items using the Pareto Principle to direct managerial focus.
-*   **Supplier Performance Metrics**: Evaluating vendor lead times, quality rates, and order fill rates.
-*   **IoT Telemetry Alerting**: Simulating temperature/humidity sensor streams and triggering alerts for climate-sensitive goods.
+### 1.2 Project Objectives
+To address these gaps, I developed this Python-based decision-support system to:
+*   Model daily material transactions (inflow/outflow) under demand and lead time variability.
+*   Automate purchase order triggers using mathematical inventory policies (EOQ, ROP, Safety Stock).
+*   Implement simple forecasting algorithms (Moving Average, Exponential Smoothing) to predict future demand.
+*   Perform ABC Pareto value analysis to prioritize manager review schedules.
+*   Compute supplier reliability ratings based on actual historical delays.
+*   Integrate simulated IoT environmental sensor telemetry to flag environmental decay.
 
 ---
 
@@ -165,6 +181,14 @@ python supplier_performance.py
 # Step 6: Execute the IoT sensor monitoring stream & anomaly detection
 python iot_monitoring.py
 ```
+
+---
+
+## 5.5 Challenges & Student Troubleshooting Notes
+During the development and testing of this project, I encountered several technical hurdles that required debugging:
+1.  **Unicode Output Terminal Crash**: When running the simulator on a standard Windows PowerShell console, printing the Indian Rupee symbol (`₹`) threw a `UnicodeEncodeError: 'charmap' codec can't encode character '\u20b9'`. I resolved this by replacing the rupee symbol with `INR` across all print statements for compatibility.
+2.  **Handling Negative Demand in Simulation**: When generating daily demand using Gaussian distributions ($\mu, \sigma$), tail values occasionally went negative. I resolved this by wrapping the demand processor in a `max(0, ...)` block to prevent negative stock outflow.
+3.  **Supplier Lead Time Variance**: At first, using a normal distribution for lead times resulted in a high number of late deliveries, putting almost all suppliers in the "Under Review" category. In a real-world scenario, companies usually buffer their expected delivery date rather than using the absolute minimum. I adjusted the base metrics to reflect more realistic operational thresholds.
 
 ---
 
