@@ -132,20 +132,26 @@ $$SRI = (On\_Time\_Rate \cdot 0.40) + (Order\_Fill\_Rate \cdot 0.30) + (Quality\
 Running the simulation models yields the following resume-ready KPIs:
 
 ### 1. Inventory Policy Performance
-*   **Weighted Service Level (Fill Rate)**: **99.78%** (Demonstrates high availability for key parts, minimizing assembly line downtime).
-*   **Warehouse Stockout Rate**: **0.30%** (Only 64 SKU-days of stockouts out of 21,600 simulated days, a substantial reduction from typical unoptimized baseline rates of 10-15%).
-*   **Average Inventory Value**: **INR 8.01 Crores (INR 80,051,866)**.
-*   **Inventory Turnover Ratio**: **44.25x** (indicates inventory is turned over quickly, maximizing cash flow velocity).
-*   **Days Sales of Inventory (DSI)**: **8.2 days**.
+*   **Weighted Service Level (Fill Rate)**: **99.18%** (Demonstrates high availability for key parts, minimizing assembly line downtime).
+*   **Warehouse Stockout Rate**: **0.80%** (173 SKU-days of stockouts out of 21,600 simulated days, a substantial reduction from typical unoptimized baseline rates of 10-15%).
+*   **Average Inventory Value**: **INR 2.79 Crores (INR 27,908,910.72)**.
+*   **Inventory Turnover Ratio**: **46.81x** (indicates inventory is turned over quickly, maximizing cash flow velocity).
+*   **Days Sales of Inventory (DSI)**: **7.8 days**.
+
+### 1.1 Warehouse Logistics Financial Summary
+*   **Total Carrying/Holding Cost**: **INR 3,045,384.22** (based on SKU holding cost % ranging from 18% to 25%).
+*   **Total Ordering/Procurement Cost**: **INR 2,193,252.26** (based on Indian local/regional PO processing costs).
+*   **Total Stockout Penalty Cost**: **INR 14,002,041.80** (reflecting production line stoppage penalties).
+*   **TOTAL LOGISTICS COST**: **INR 19,240,678.28**.
 
 ### 2. Demand Forecasting Model Accuracy
-*   **Exponential Smoothing ($\alpha=0.3$)**: Average MAE of **88.54 units** (Selected as the best-performing model for **72.5% of SKUs**).
-*   **Moving Average (3-Month)**: Average MAE of **94.41 units** (Selected as the best-performing model for **27.5% of SKUs**).
+*   **Exponential Smoothing ($\alpha=0.3$)**: Average MAE of **91.99 units** (Selected as the best-performing model for **83.3% of SKUs**).
+*   **Moving Average (3-Month)**: Average MAE of **102.11 units** (Selected as the best-performing model for **16.7% of SKUs**).
 
 ### 3. ABC Value Concentration
-*   **Class A**: **48 SKUs (40.0%)** account for **79.8%** of annual cost (Focus areas: High-value finished goods like $2\text{kVA}$ generators).
-*   **Class B**: **30 SKUs (25.0%)** account for **14.9%** of annual cost.
-*   **Class C**: **42 SKUs (35.0%)** account for **5.3%** of annual cost.
+*   **Class A**: **42 SKUs (35.0%)** account for **79.5%** of annual cost value (Focus areas: High-value finished goods like $2\text{kVA}$ generators).
+*   **Class B**: **35 SKUs (29.2%)** account for **15.4%** of annual cost value.
+*   **Class C**: **43 SKUs (35.8%)** account for **5.0%** of annual cost value.
 
 ### 4. Supplier Performance Summary
 Our simulated vendor evaluation logs flagged critical supplier bottlenecks:
